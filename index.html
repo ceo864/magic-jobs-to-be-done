@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs to be Done — magic</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#38A0FF;--purple:#AA7AFF;--gradient:linear-gradient(135deg,#38A0FF,#AA7AFF);--ink-900:#0f1729;--ink-700:#2a3558;--ink-500:#556085;--ink-400:#7580a0;--ink-200:#c4c9d8;--ink-100:#e4e7ef;--ink-50:#f4f5f9;--success:#2EC28A;--warning:#FFB020;--danger:#F5525C;--bg:#f7f8fb;--card:#fff;--border:#e4e7ef;--r-md:14px;--r-lg:20px;--r-xl:28px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Onest',sans-serif;font-weight:300;background:var(--bg);color:var(--ink-900);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.hero{background:var(--ink-900);color:#fff;padding:64px 48px 56px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-60px;width:400px;height:400px;background:var(--gradient);border-radius:50%;opacity:.1;filter:blur(80px)}
+.hero-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.hero-logo{font-weight:900;font-size:16px;opacity:.35;margin-bottom:32px}
+.hero h1{font-weight:900;font-size:40px;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.hero h1 .gt{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-weight:300;font-size:16px;opacity:.5;max-width:540px}
+.container{max-width:900px;margin:0 auto;padding:48px 24px 80px}
+.intro{font-size:17px;font-weight:300;color:var(--ink-500);margin-bottom:48px;line-height:1.8}
+.intro strong{color:var(--ink-900);font-weight:700}
+
+.section{margin-bottom:48px}
+.section-label{font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;padding:4px 14px;border-radius:999px;display:inline-block;color:#fff}
+.sl-blue{background:var(--blue)}.sl-purple{background:var(--purple)}.sl-ink{background:var(--ink-900)}.sl-green{background:var(--success)}.sl-orange{background:var(--warning)}
+.section h2{font-weight:900;font-size:24px;letter-spacing:-.02em;margin-bottom:8px;margin-top:8px}
+.section-desc{font-weight:300;color:var(--ink-500);font-size:14px;margin-bottom:24px}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient)}
+.card h3{font-weight:700;font-size:16px;margin-bottom:8px}
+.card p{font-weight:300;font-size:14px;color:var(--ink-700);margin-bottom:8px;line-height:1.7}
+.card .example{background:var(--ink-50);border-radius:10px;padding:14px 18px;font-size:13px;margin-top:12px;border-left:3px solid var(--blue);color:var(--ink-700);line-height:1.6}
+.card .example strong{color:var(--blue);font-weight:700}
+
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.type-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;position:relative}
+.type-card h4{font-weight:700;font-size:15px;margin-bottom:6px}
+.type-card p{font-weight:300;font-size:13px;color:var(--ink-500);margin-bottom:8px}
+.type-card .angles{font-size:12px;font-weight:500;color:var(--purple);margin-top:8px}
+.tc-func{border-top:3px solid var(--blue)}.tc-emot{border-top:3px solid var(--danger)}.tc-soc{border-top:3px solid var(--purple)}
+
+.method{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:16px;overflow:hidden}
+.method-head{padding:16px 24px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.method-num{width:32px;height:32px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0}
+.mn-1{background:var(--blue)}.mn-2{background:var(--purple)}.mn-3{background:var(--ink-900)}.mn-4{background:var(--warning)}.mn-5{background:var(--success)}
+.method-title{font-weight:700;font-size:15px;flex:1}
+.method-toggle{font-size:14px;color:var(--ink-400);transition:transform .2s}
+.method.collapsed .method-body{display:none}.method.collapsed .method-toggle{transform:rotate(-90deg)}
+.method-body{padding:0 24px 20px}
+.mb-row{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--border);font-size:14px}
+.mb-row:last-child{border-bottom:none}
+.mb-label{font-weight:500;min-width:110px;flex-shrink:0;color:var(--ink-900)}
+.mb-desc{font-weight:300;color:var(--ink-700);flex:1;line-height:1.6}
+.mb-note{font-weight:300;font-size:13px;color:var(--ink-500);font-style:italic;flex:1;line-height:1.6}
+
+.step-flow{display:flex;flex-direction:column;gap:0;margin-bottom:24px;position:relative}
+.step-flow::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--gradient);border-radius:2px}
+.step{display:flex;gap:16px;padding:16px 0;position:relative}
+.step-dot{width:40px;height:40px;border-radius:var(--r-md);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;background:var(--card);flex-shrink:0;z-index:1;color:var(--ink-400)}
+.step-content{flex:1}
+.step-content h4{font-weight:700;font-size:15px;margin-bottom:4px}
+.step-content p{font-weight:300;font-size:13px;color:var(--ink-500);line-height:1.6}
+
+table.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:var(--r-lg);overflow:hidden;margin-bottom:24px;font-size:13px;border:1px solid var(--border)}
+table.matrix th{background:var(--ink-900);color:#fff;padding:12px 14px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+table.matrix td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;font-weight:300;line-height:1.5}
+table.matrix tr:nth-child(even) td{background:var(--ink-50)}
+table.matrix td:first-child{font-weight:500}
+table.matrix td .hook{font-style:italic;color:var(--ink-700)}
+
+.formula-box{background:var(--ink-900);color:#fff;border-radius:var(--r-lg);padding:28px 32px;margin-bottom:24px;position:relative;overflow:hidden}
+.formula-box::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:var(--gradient);border-radius:50%;opacity:.08;filter:blur(40px)}
+.formula-box h3{font-weight:900;font-size:18px;margin-bottom:12px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative}
+.formula-box p{font-weight:300;opacity:.7;font-size:15px;position:relative;line-height:1.7}
+.formula-box .formula{font-weight:700;font-size:17px;opacity:1;margin:16px 0;padding:16px 20px;background:rgba(255,255,255,.06);border-radius:10px}
+
+.footer{text-align:center;padding:48px 0 0;font-size:12px;color:var(--ink-400);font-weight:300}
+.footer-g{font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+@media(max-width:768px){.hero{padding:40px 20px 36px}.hero h1{font-size:28px}.type-grid{grid-template-columns:1fr}.container{padding:32px 16px 60px}.mb-row{flex-direction:column;gap:4px}}
+@media print{body{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.method.collapsed .method-body{display:block !important}.formula-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}.section{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<div class="hero"><div class="hero-inner">
+<div class="hero-logo">magic</div>
+<h1>Jobs to be Done<br><span class="gt">Фреймворк генерації ідей для креативів</span></h1>
+<div class="hero-sub">Як систематично знаходити десятки кутів для будь-якого продукту. Навчальний документ для креативного відділу.</div>
+</div></div>
+
+<div class="container">
+
+<div class="intro">Люди не купують продукт. Вони <strong>"наймають" його для виконання конкретної роботи</strong> у своєму житті. Крем — це не "зволоження шкіри". Це "виглядати нормально на зум о 9 ранку, коли прокинулась 15 хвилин тому". Розуміння цих "робіт" дає безмежну кількість кутів для креативів.</div>
+
+<!-- ===== ТЕОРІЯ ===== -->
+<div class="section">
+<span class="section-label sl-blue">Теорія</span>
+<h2>Що таке Job</h2>
+<div class="section-desc">Прогрес, якого людина хоче досягти в конкретній ситуації. Не потреба, не бажання — конкретна задача в конкретному контексті.</div>
+
+<div class="formula-box">
+<h3>Формула Job</h3>
+<p class="formula">Коли [ситуація], я хочу [результат], щоб [цінність]</p>
+<p>Заповніть цю формулу 10 разів для одного продукту — і у вас буде 10 кутів для креативів. Ви більше ніколи не скажете "не знаю що ще тестувати".</p>
+</div>
+
+<div class="card">
+<h3>Чому Job, а не "потреба"</h3>
+<p>Потреба: "зволоження шкіри". Це абстрактно, всі конкуренти кажуть те саме. З цього не народжується хук.</p>
+<div class="example">
+<strong>Job:</strong> "Коли я прокидаюсь з обличчям яке лущиться, я хочу за 2 хвилини виглядати нормально, щоб не червоніти на zoom-дзвінку о 9:00"<br><br>
+Job конкретна, прив'язана до ситуації, емоційна. З неї одразу народжується хук: "7:15 ранку. Zoom через 30 хв. Обличчя лущиться. Що робити за 2 хвилини?"
+</div>
+</div>
+</div>
+
+<!-- ===== 3 ТИПИ ===== -->
+<div class="section">
+<span class="section-label sl-purple">3 типи</span>
+<h2>Три типи робіт</h2>
+<div class="section-desc">Кожен продукт виконує функціональну, емоційну і соціальну роботу. Три типи = три категорії кутів.</div>
+
+<div class="type-grid">
+<div class="type-card tc-func">
+<h4>Функціональна</h4>
+<p>Практична задача. Що людина хоче зробити.</p>
+<div class="example">"Зволожити шкіру", "Прибрати прищі", "Зігрітися взимку", "З'їсти щось поживне на ходу"</div>
+<div class="angles">Кути: Benefit-First, Інгредієнт, До/Після</div>
+</div>
+<div class="type-card tc-emot">
+<h4>Емоційна</h4>
+<p>Як людина хоче відчувати себе. Внутрішній стан.</p>
+<div class="example">"Відчувати себе доглянутою", "Не соромитись обличчя", "Почувати впевненість", "Не тривожитись"</div>
+<div class="angles">Кути: Pain Point, UGC/Testimonial, Founder Story</div>
+</div>
+<div class="type-card tc-soc">
+<h4>Соціальна</h4>
+<p>Як людина хоче, щоб її сприймали інші.</p>
+<div class="example">"Щоб подруги запитали що за крем", "Виглядати молодшою", "Щоб чоловік помітив зміни"</div>
+<div class="angles">Кути: Social Proof, FOMO, Порівняння</div>
+</div>
+</div>
+</div>
+
+<!-- ===== 5 МЕТОДІВ ===== -->
+<div class="section">
+<span class="section-label sl-ink">Практика</span>
+<h2>5 методів знаходження Jobs</h2>
+<div class="section-desc">Як знайти 10-20 робіт для будь-якого e-commerce продукту</div>
+
+<div class="method" id="m1">
+<div class="method-head" onclick="toggle('m1')">
+<div class="method-num mn-1">1</div>
+<div class="method-title">Відгуки клієнтів</div>
+<span class="method-toggle">&#9660;</span>
+</div>
+<div class="method-body">
+<div class="mb-row"><div class="mb-label">Де шукати</div><div class="mb-desc">Відгуки на сайті клієнта, Rozetka, Amazon, Google Reviews, Hotline, коментарі в Instagram / TikTok</div></div>
+<div class="mb-row"><div class="mb-label">Що шукати</div><div class="mb-desc">Конкретні ситуації: "Я купила тому що...", "До цього я пробувала...", "Після 2 тижнів мій чоловік сказав...", "Тепер я нарешті можу...". Кожна така фраза = готова Job. Записуйте дослівно.</div></div>
+<div class="mb-row"><div class="mb-label">Приклад</div><div class="mb-note">Відгук: "Купила бо на попередній крем була алергія, а цей для чутливої шкіри. Через тиждень шкіра перестала червоніти."<br><br>Job: "Коли мій крем викликає алергію, я хочу знайти безпечну альтернативу, щоб шкіра не червоніла"<br>Кут: Pain Point<br>Хук: "Алергія на крем? Ви не одна — 40% жінок стикаються з цим"</div></div>
+</div></div>
+
+<div class="method" id="m2">
+<div class="method-head" onclick="toggle('m2')">
+<div class="method-num mn-2">2</div>
+<div class="method-title">"Чому не купують?"</div>
+<span class="method-toggle">&#9660;</span>
+</div>
+<div class="method-body">
+<div class="mb-row"><div class="mb-label">Де шукати</div><div class="mb-desc">Розмови з менеджерами продажів, покинуті кошики, FAQ на сайті, негативні відгуки, чат-бот логи</div></div>
+<div class="mb-row"><div class="mb-label">Логіка</div><div class="mb-desc">Бар'єри = невиконані Jobs. Якщо людина не купує — її Job не вирішується вашим поточним меседжем.</div></div>
+<div class="mb-row"><div class="mb-label">Приклад</div><div class="mb-note">"Занадто дорого" = Job "хочу результат, але не готова ризикувати великою сумою"<br>Кут: Порівняння (з салоном за 2000₴)<br><br>"Не впевнена що підійде" = Job "хочу гарантію що не витрачу гроші дарма"<br>Кут: UGC + Гарантія повернення</div></div>
+</div></div>
+
+<div class="method" id="m3">
+<div class="method-head" onclick="toggle('m3')">
+<div class="method-num mn-3">3</div>
+<div class="method-title">Конкуренти і замінники</div>
+<span class="method-toggle">&#9660;</span>
+</div>
+<div class="method-body">
+<div class="mb-row"><div class="mb-label">Логіка</div><div class="mb-desc">Що людина використовує ЗАМІСТЬ вашого продукту? Це показує її реальну Job. Якщо замість крему вона ходить в салон — її Job не "крем", а "виглядати доглянутою без зусиль".</div></div>
+<div class="mb-row"><div class="mb-label">Що аналізувати</div><div class="mb-desc">Пряма конкуренція (інші бренди тієї ж категорії). Непряма конкуренція (салон замість крему, спортзал замість дієти, кава замість енергетика). "Нічого не робити" — теж конкурент.</div></div>
+<div class="mb-row"><div class="mb-label">Кути</div><div class="mb-note">Vs салон: "Результат салону вдома за 450₴"<br>Vs інший бренд: "Чому 50 000 клієнтів перейшли на нас"<br>Vs "нічого": "Що станеться якщо не почати зараз"</div></div>
+</div></div>
+
+<div class="method" id="m4">
+<div class="method-head" onclick="toggle('m4')">
+<div class="method-num mn-4">4</div>
+<div class="method-title">Контекстні ситуації</div>
+<span class="method-toggle">&#9660;</span>
+</div>
+<div class="method-body">
+<div class="mb-row"><div class="mb-label">Логіка</div><div class="mb-desc">Одна людина має різні Jobs в різних ситуаціях. Вранці, ввечері, на роботі, перед побаченням, у відпустці — різні контексти, різні мотивації. Не "жінка 30 років", а: "жінка 30 років ВРАНЦІ перед zoom", "ВВЕЧЕРІ після тренування", "ПЕРЕД побаченням".</div></div>
+<div class="mb-row"><div class="mb-label">Як робити</div><div class="mb-desc">Випишіть 5-10 ситуацій, в яких клієнт стикається з проблемою або використовує продукт. Для кожної сформулюйте Job за формулою.</div></div>
+<div class="mb-row"><div class="mb-label">Приклад</div><div class="mb-note">Ситуація: ранок перед роботою<br>Job: "Коли я поспішаю, хочу за 2 хв виглядати свіжо, щоб не витрачати час на макіяж"<br>Хук: "7:15. Zoom через 30 хв. Як виглядати як після 8 годин сну за 2 хвилини?"</div></div>
+</div></div>
+
+<div class="method" id="m5">
+<div class="method-head" onclick="toggle('m5')">
+<div class="method-num mn-5">5</div>
+<div class="method-title">Timeline клієнта</div>
+<span class="method-toggle">&#9660;</span>
+</div>
+<div class="method-body">
+<div class="mb-row"><div class="mb-label">Логіка</div><div class="mb-desc">Шлях клієнта ДО покупки: перша думка, пошук, порівняння, сумнів, покупка. На кожному етапі — інша Job.</div></div>
+<div class="mb-row"><div class="mb-label">Маппінг</div><div class="mb-desc">Етап "перша думка": Job = усвідомити проблему (TOFU)<br>Етап "пошук": Job = зрозуміти які є варіанти (MOFU)<br>Етап "сумнів": Job = отримати впевненість (BOFU)</div></div>
+<div class="mb-row"><div class="mb-label">Зв'язок</div><div class="mb-note">Це прямий зв'язок між JTBD і Сходами Бена Ханта. JTBD каже ЩО сказати, Сходи кажуть КОМУ (на якому рівні обізнаності людина).</div></div>
+</div></div>
+</div>
+
+<!-- ===== JOB → КРЕАТИВ ===== -->
+<div class="section">
+<span class="section-label sl-green">Інструкція</span>
+<h2>Від Job до готового креативу</h2>
+<div class="section-desc">5 кроків: знайшов Job, визначив тип, написав хук, обрав CTA, заповнив бриф</div>
+
+<div class="step-flow">
+<div class="step"><div class="step-dot">1</div><div class="step-content"><h4>Сформулюйте Job за формулою</h4><p>"Коли [ситуація], я хочу [результат], щоб [цінність]". Перевірка: хороша Job = конкретна ситуація + конкретний результат + емоційна цінність. "Хочу гарну шкіру" — погана. "Коли знімаю макіяж і бачу плями — хочу рівний тон без тоналки, щоб чоловік бачив мене без макіяжу" — добра.</p></div></div>
+<div class="step"><div class="step-dot">2</div><div class="step-content"><h4>Визначте тип Job і кут</h4><p>Функціональна (результат) = Benefit-First, Інгредієнт, До/Після. Емоційна (відчуття) = Pain Point, UGC, Founder Story. Соціальна (сприйняття) = Social Proof, FOMO, Порівняння.</p></div></div>
+<div class="step"><div class="step-dot">3</div><div class="step-content"><h4>Напишіть хук з ситуації</h4><p>Перша частина Job ("Коли [ситуація]") = хук. Людина має впізнати себе в перших 3 секундах. Один Job — мінімум 3 хуки: питання, ситуація, шок. Це 3 варіації для A/B тесту.</p></div></div>
+<div class="step"><div class="step-dot">4</div><div class="step-content"><h4>Визначте CTA з outcome</h4><p>Третя частина Job ("щоб [цінність]") = CTA. CTA обіцяє прогрес. "Щоб не виглядати старшою" = "Мінус 5 років за 30 днів. Перевір на собі."</p></div></div>
+<div class="step"><div class="step-dot">5</div><div class="step-content"><h4>Заповніть бриф</h4><p>Ситуація = Контекст + ЦА (секції 1-2 брифу). Результат = USP + Меседж (секції 3-4). Тип Job = Кут + Хук (секція 4). Цінність = CTA (секція 4). 10 Jobs = 10 брифів. По 3 хуки = 30 креативів для тестування.</p></div></div>
+</div>
+</div>
+
+<!-- ===== ПРИКЛАДИ ===== -->
+<div class="section">
+<span class="section-label sl-orange">Приклади</span>
+<h2>Готові розбори по нішах</h2>
+<div class="section-desc">Job, тип, кут, хук, CTA для beauty, fashion, health, home, kids</div>
+
+<table class="matrix">
+<thead><tr><th>Ніша</th><th>Job</th><th>Тип</th><th>Кут</th><th>Хук</th><th>CTA</th></tr></thead>
+<tbody>
+<tr><td>Beauty</td><td>Коли прокидаюсь з сухим обличчям, хочу за 2 хв виглядати нормально, щоб не червоніти на zoom</td><td>Функц.</td><td>Benefit-First</td><td class="hook">"7:15 ранку. Zoom через 30 хв. Що робити за 2 хвилини?"</td><td>2 хвилини вранці — і ти готова</td></tr>
+<tr><td>Beauty</td><td>Коли витратила 3 креми і нічого не допомогло — хочу гарантію, щоб не витрачати гроші</td><td>Емоційна</td><td>Pain Point</td><td class="hook">"Вже третій крем. Знову не працює. Знайомо?"</td><td>Гарантія повернення 30 днів</td></tr>
+<tr><td>Beauty</td><td>Коли подруга каже "класно виглядаєш" — хочу знати що це завдяки моєму догляду</td><td>Соціальна</td><td>Social Proof</td><td class="hook">"Коли подруги починають питати що за крем — значить працює"</td><td>Приєднуйся до 50 000 жінок</td></tr>
+<tr><td>Fashion</td><td>Коли стою перед шафою і не знаю що одягнути — хочу ready-made комплекти</td><td>Функц.</td><td>Едьютейнмент</td><td class="hook">"5 комплектів на тиждень з 10 речей. Дивись."</td><td>Замов капсулу — вирішуй ранки</td></tr>
+<tr><td>Health</td><td>Коли о 15:00 ледве тримаю очі — хочу енергію без кави, щоб продуктивно працювати</td><td>Функц.</td><td>Pain Point</td><td class="hook">"15:00. Четверта кава. Очі закриваються. Знайомо?"</td><td>Енергія на 8 годин без кави</td></tr>
+<tr><td>Home</td><td>Коли прокидаюсь з болем у спині — хочу матрац який вирішить це</td><td>Емоційна</td><td>UGC</td><td class="hook">"Рік болів у спині. Перепробувала все. Потім замінила матрац."</td><td>100 ночей тестового періоду</td></tr>
+<tr><td>Kids</td><td>Коли дитина кричить "нудно" — хочу щось що займе її на 30+ хв</td><td>Функц.</td><td>Benefit-First</td><td class="hook">"30 хвилин тиші. Без екранів. Без крику."</td><td>Замов — і працюй спокійно</td></tr>
+<tr><td>Kids</td><td>Коли інші батьки дарують розвиваючі іграшки — хочу бути "хорошою мамою"</td><td>Соціальна</td><td>Social Proof</td><td class="hook">"Що дарують мами, які шарять? Ми спитали 1000."</td><td>Рекомендовано педагогами</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="formula-box">
+<h3>Головний takeaway</h3>
+<p>JTBD — це не теоретична вправа. Це практичний інструмент: витрать 30 хвилин на пошук Jobs для продукту — і у тебе буде стратегія на місяці вперед. Коли один кут втомився — у тебе є ще 9 готових, бо ти знаєш всі "роботи" продукту.</p>
+</div>
+
+<div class="footer"><div class="footer-g">magic</div><div style="margin-top:4px">advertise for e-commerce</div></div>
+</div>
+
+<script>
+function toggle(id){document.getElementById(id).classList.toggle('collapsed')}
+</script>
+</body>
+</html>
